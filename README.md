@@ -36,10 +36,11 @@ On Windows PowerShell, connecting to that listener:
 
 ```powershell
 $env:GOCLIP_TOKEN="change-this-long-random-secret"
-.\go-clip-windows-amd64.exe --connect 100.x.y.z:8377
+.\go-clip-windows-amd64.exe --connect 100.101.102.103:8377
 ```
 
-Replace `100.x.y.z` with the listener's LAN or Tailscale IP.
+Replace `100.101.102.103` with the listener's real LAN or Tailscale IP. The `100.x.y.z`
+text in examples is only a placeholder; do not run it literally.
 
 You can also run Windows as the listener:
 
@@ -51,8 +52,16 @@ $env:GOCLIP_TOKEN="change-this-long-random-secret"
 And Ubuntu as the connector:
 
 ```bash
-GOCLIP_TOKEN="change-this-long-random-secret" ./go-clip-linux-amd64 --connect 100.x.y.z:8377
+GOCLIP_TOKEN="change-this-long-random-secret" ./go-clip-linux-amd64 --connect 100.101.102.103:8377
 ```
+
+To find the listener address:
+
+- Tailscale: use `tailscale ip -4` on the listener machine, or copy the machine's IPv4
+  address from the Tailscale admin/device UI.
+- LAN: use the IPv4 address for the active network adapter on the listener machine.
+- If Linux logs `lookup 100.x.y.z ... no such host`, the connector is still using the
+  placeholder instead of a real IP address.
 
 ## Flags
 
