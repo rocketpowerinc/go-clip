@@ -52,7 +52,7 @@ $env:GOCLIP_TOKEN="change-this-long-random-secret"
 And Ubuntu as the connector:
 
 ```bash
-GOCLIP_TOKEN="change-this-long-random-secret" ./go-clip-linux-amd64 --connect 100.101.102.103:8377
+GOCLIP_TOKEN="change-this-long-random-secret" ./go-clip-linux-amd64 --connect 192.168.1.X:8377
 ```
 
 To find the listener address:
